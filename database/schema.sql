@@ -1,7 +1,5 @@
 PRAGMA foreign_keys = ON;
 
-BEGIN TRANSACTION;
-
 -- =========================
 -- USERS / AUTH
 -- =========================
@@ -466,5 +464,3 @@ CREATE INDEX IF NOT EXISTS idx_notifications_user
 
 CREATE INDEX IF NOT EXISTS idx_reviews_product
     ON reviews(product_id);
-
-COMMIT;
