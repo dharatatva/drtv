@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#F3ECDE" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Dharatatva — Elements of Earth | Ayurvedic Botanicals</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Dharatatva%20-%20Elements%20of%20Earth%22%2C%22short_name%22%3A%22Dharatatva%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F3ECDE%22%2C%22theme_color%22%3A%22%232D4030%22%7D" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="appShell" class="app-shell">
+
+  <!-- ==================== 1. FRONT LOADER: COUNTER -> ORBIT -> MERGE -> BLAST -> LOGO GLIDE ==================== -->
+  <div id="introOverlay" class="intro-overlay" aria-label="Loading Dharatatva">
+    <div class="intro-paper-wash" aria-hidden="true"></div>
+    <button type="button" id="introSkipBtn" class="intro-skip-btn">Skip</button>
+
+    <!-- Orbit / Merge / Blast Card Ring -->
+    <div id="introOrbitStage" class="intro-orbit-stage" aria-hidden="true"></div>
+
+    <!-- Center Logo (FLIP-glides straight upward to Top-Center header slot) -->
+    <div id="introLogo" class="intro-logo">
+      <img src="assets/logo.svg" alt="Dharatatva Logo" id="introLogoImg" />
+      <span class="intro-brand-wordmark" id="introWordmark">DHARATATVA</span>
+      <span class="intro-brand-sub" id="introTagline">Elements of Earth</span>
+    </div>
+
+    <!-- Preloader Left Label & Right Percentage Counter -->
+    <div id="introMetaRow" class="intro-meta-row">
+      <span id="introStatusLeft" class="intro-loading-text">LOADING...</span>
+      <span id="introCounterRight" class="intro-counter-text">000%</span>
+    </div>
+  </div>
+
+  <!-- ==================== 2. FIXED APOTHECARY HEADER (TOP-LEFT 4-DOT | TOP-CENTER LOGO | TOP-RIGHT BAG) ==================== -->
+  <header id="siteHeader" class="site-header">
+    <button type="button" id="menuToggleBtn" class="header-circle-btn" aria-label="Open menu" aria-expanded="false" aria-controls="cornerMenuPanel">
+      <span class="dot-grid-icon" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </span>
+    </button>
+
+    <button type="button" id="headerLogoSlot" class="header-logo-slot" aria-label="Dharatatva Home">
+      <img src="assets/logo.svg" alt="Dharatatva" id="headerLogoImg" />
+      <span id="headerBrandName" class="header-brand-name">DHARATATVA</span>
+    </button>
+
+    <button type="button" id="cartToggleBtn" class="header-circle-btn header-cart-btn" aria-label="Open bag">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 8h12l1.2 12.2a1 1 0 0 1-1 1.1H5.8a1 1 0 0 1-1-1.1L6 8Z"></path>
+        <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+      </svg>
+      <span id="cartCountBadge" class="cart-count-badge" hidden>0</span>
+    </button>
+  </header>
+
+  <!-- ==================== 3. TOP-LEFT CORNER-MORPH MENU PANEL (EQUAL 14px TOP/LEFT/RIGHT INSET) ==================== -->
+  <div id="cornerMenuScrim" class="menu-scrim" aria-hidden="true"></div>
+  <nav id="cornerMenuPanel" class="corner-menu-panel" aria-label="Main Menu" aria-hidden="true">
+    <div class="corner-menu-top">
+      <button type="button" id="menuCloseBtn" class="header-circle-btn menu-close-btn" aria-label="Close menu">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <span class="corner-menu-kicker" id="menuBrandKicker">ELEMENTS OF EARTH</span>
+    </div>
+
+    <ul class="corner-menu-links">
+      <li><button type="button" class="corner-menu-link" data-menu-action="story"><span class="menu-num">I.</span><span data-i18n="menuStory">Our Story</span></button></li>
+      <li><button type="button" class="corner-menu-link" data-menu-action="track"><span class="menu-num">II.</span><span data-i18n="menuTrack">Track Order</span></button></li>
+      <li><button type="button" class="corner-menu-link" data-menu-action="faq"><span class="menu-num">III.</span><span data-i18n="menuFaq">FAQ</span></button></li>
+      <li><button type="button" class="corner-menu-link" data-menu-action="support"><span class="menu-num">IV.</span><span data-i18n="menuSupport">WhatsApp Support</span></button></li>
+      <li><button type="button" class="corner-menu-link" data-menu-action="replay"><span class="menu-num">V.</span><span data-i18n="menuReplay">Replay Intro</span></button></li>
+    </ul>
+
+    <div class="corner-menu-footer">
+      <div class="menu-lang-row">
+        <span data-i18n="menuLang">Language</span>
+        <div class="menu-lang-seg" role="group" aria-label="Language">
+          <button type="button" class="lang-opt is-active" data-lang="en">EN</button>
+          <button type="button" class="lang-opt" data-lang="hi">HI</button>
+        </div>
+      </div>
+      <div class="menu-seal-note">Hand-prepared Ayurvedic Apothecary · Small Batch</div>
+    </div>
+  </nav>
+
+  <!-- ==================== 4. MAIN VIEWS: GRID (3D RINGS) & LIST (HERO + DWELL VIDEO + CIRCULAR SLIDER) ==================== -->
+  <main id="mainViews" class="main-views">
+
+    <!-- A. GRID VIEW (DEFAULT AFTER BLAST — 4 STACKED 3D ROTATING CATEGORY RINGS) -->
+    <section id="viewGrid" class="view-pane view-grid is-active" aria-label="3D Product Rings">
+      <div id="ringsContainer" class="rings-container"></div>
+
+      <footer class="grid-footer">
+        <div class="grid-footer-rule" aria-hidden="true"></div>
+        <span class="grid-footer-mark">DHARATATVA · ELEMENTS OF EARTH</span>
+        <span class="grid-footer-sub">Pure Botanicals · Zero Synthetic Preservatives</span>
+      </footer>
+    </section>
+
+    <!-- B. LIST VIEW (FULL-SCREEN HERO + DWELL/BUFFER AUTOPLAY VIDEO + CIRCULAR THUMBNAIL SLIDER) -->
+    <section id="viewList" class="view-pane view-list" aria-label="Product Showcase" hidden>
+      <!-- Full-Height Hero Showcase Stage (Tap = Unified Zoom to Product Detail!) -->
+      <div id="listHeroStage" class="list-hero-stage" role="button" tabindex="0" aria-label="Open product details">
+        <div class="list-hero-frame">
+          <img id="listHeroImg" class="list-hero-img" src="" alt="" />
+
+          <!-- Live animated botanical preview layer (active for demo when videoUrl is empty) -->
+          <div id="listDemoLayer" class="list-demo-layer" aria-hidden="true">
+            <img id="listDemoImg" class="list-demo-img" src="" alt="" />
+            <div class="list-demo-sheen"></div>
+            <div class="list-demo-motes">
+              <i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+
+          <!-- Single Recycled Video Element (used automatically when product.videoUrl is set) -->
+          <video id="listHeroVideo" class="list-hero-video" muted playsinline loop preload="none" aria-hidden="true"></video>
+
+          <!-- Minimal Non-Cluttering Product Caption (Bottom-Left of Hero Frame) -->
+          <div class="list-hero-caption">
+            <span id="listHeroCat" class="list-hero-cat">MEN</span>
+            <h2 id="listHeroName" class="list-hero-name">Neem &amp; Vetiver</h2>
+            <div class="list-hero-meta-row">
+              <strong id="listHeroPrice" class="list-hero-price">₹349</strong>
+              <span class="list-hero-dot" aria-hidden="true">·</span>
+              <span id="listHeroHint" class="list-hero-hint" data-i18n="tapForDetails">Tap image for details</span>
+            </div>
+          </div>
+
+          <!-- Tiny Subtle Live Preview Indicator Pill (Top-Center of Hero Frame, only while playing) -->
+          <div id="listPreviewBadge" class="list-preview-badge" aria-hidden="true">
+            <span class="preview-pulse-dot"></span>
+            <span id="listPreviewBadgeText">Preview</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horizontal Circular Thumbnail Slider (Directly Above Bottom Floating Dock) -->
+      <div id="listSliderTray" class="list-slider-tray" aria-label="Browse products">
+        <div id="listCirclesTrack" class="list-circles-track"></div>
+        <div id="listPlayStateHint" class="list-play-state-hint" aria-live="polite"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 5. BOTTOM FLOATING DOCK (DELAYED RISE · EQUAL 14px LEFT/RIGHT/BOTTOM MARGIN) ==================== -->
+  <div id="catPopupScrim" class="cat-popup-scrim" aria-hidden="true"></div>
+  <div id="bottomDock" class="bottom-dock" data-mode="grid">
+    <!-- Left: Grid ↔ List View Switch (Grid active in Grid View, List active in List View) -->
+    <div id="viewToggle" class="dock-toggle-pill" role="tablist" aria-label="View mode">
+      <button type="button" id="btnViewGrid" class="dock-view-btn is-active" data-view="grid" role="tab" aria-selected="true" aria-label="Grid view">
+        <span class="dot-grid-icon is-sm" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+      <button type="button" id="btnViewList" class="dock-view-btn" data-view="list" role="tab" aria-selected="false" aria-label="List view">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <rect x="4" y="5" width="16" height="14" rx="3"></rect>
+          <line x1="8" y1="15.5" x2="16" y2="15.5"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Center: Category Switcher Pill (Cleanly hidden in Grid View; visible ONLY in List View!) -->
+    <div id="listCatWrap" class="dock-cat-wrap" aria-hidden="true">
+      <div id="catPopup" class="cat-popup" role="menu" aria-label="Select category"></div>
+      <button type="button" id="catPillBtn" class="dock-cat-pill" aria-haspopup="menu" aria-expanded="false" aria-controls="catPopup">
+        <span id="catPillLabel">All</span>
+        <svg class="cat-pill-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 15 12 9 18 15"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Right: Minimal 4-Bar Animated Sound Play/Pause Equalizer -->
+    <button type="button" id="soundToggleBtn" class="dock-sound-btn" aria-label="Play ambient sound" aria-pressed="false">
+      <span class="sound-eq-bars" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </span>
+    </button>
+  </div>
+
+  <!-- ==================== 6. UNIFIED GPU FLIP ZOOM CLONE LAYER ==================== -->
+  <div id="zoomCloneLayer" class="zoom-clone-layer" aria-hidden="true"></div>
+
+  <!-- ==================== 7. PRODUCT DETAIL VIEW (FULL-SCREEN · OPPOSITE-SIDE TITLE · FADE-TO-FILL · SHRINK/EXPAND CART) ==================== -->
+  <section id="detailOverlay" class="detail-overlay" aria-hidden="true" aria-label="Product details">
+    <header id="detailHeader" class="detail-header">
+      <button type="button" id="detailBackBtn" class="header-circle-btn detail-glass-btn" aria-label="Back">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </button>
+
+      <div class="detail-header-brand">
+        <img src="assets/logo.svg" alt="" />
+        <span>DHARATATVA</span>
+      </div>
+
+      <button type="button" id="detailCartBtn" class="header-circle-btn detail-glass-btn header-cart-btn" aria-label="Open bag">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 8h12l1.2 12.2a1 1 0 0 1-1 1.1H5.8a1 1 0 0 1-1-1.1L6 8Z"></path>
+          <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+        </svg>
+        <span id="detailCartBadge" class="cart-count-badge" hidden>0</span>
+      </button>
+    </header>
+
+    <div id="detailScroll" class="detail-scroll">
+      <!-- Full-bleed Hero Image -->
+      <div class="detail-hero-wrap">
+        <img id="detailHeroImg" class="detail-hero-img" src="" alt="" />
+        <div class="detail-hero-vignette" aria-hidden="true"></div>
+        <!-- Two-Part Opposite-Side Sliding Title Reveal -->
+        <div class="detail-title-stage">
+          <span id="detailCatEyebrow" class="detail-cat-eyebrow">HEALTH</span>
+          <h1 class="detail-split-title">
+            <span id="detailTitleLeft" class="title-part from-left">Herb-O-</span>
+            <span id="detailTitleRight" class="title-part from-right">Care</span>
+          </h1>
+          <div id="detailHeroPriceLine" class="detail-hero-price-line"></div>
+        </div>
+      </div>
+
+      <!-- Progressive Scroll Fade-to-Fill Story + Details -->
+      <div id="secDetails" class="detail-section detail-story-section">
+        <div class="detail-section-kicker" data-i18n="details">Details</div>
+        <p id="detailStoryFill" class="detail-story-fill"></p>
+
+        <div class="detail-herbs-block">
+          <span class="detail-mini-label" data-i18n="herbsLabel">Key Botanicals</span>
+          <div id="detailHerbs" class="detail-herbs-chips"></div>
+        </div>
+
+        <div id="detailSpecs" class="detail-specs-grid"></div>
+      </div>
+
+      <!-- Editorial Gallery Plates (Full-bleed vertical scroll) -->
+      <div id="detailGallery" class="detail-gallery"></div>
+
+      <!-- Customer Reviews Section -->
+      <div id="secReviews" class="detail-section">
+        <div class="detail-section-head">
+          <span class="detail-section-kicker" data-i18n="reviewsHeading">Customer Experiences</span>
+          <span id="detailRatingPill" class="detail-rating-pill">★ 4.9</span>
+        </div>
+        <div id="detailReviews" class="detail-reviews-list"></div>
+      </div>
+
+      <!-- FAQ Section -->
+      <div id="secFaq" class="detail-section detail-faq-section">
+        <div class="detail-section-kicker" data-i18n="faqHeading">Frequently Asked</div>
+        <div id="detailFaqs" class="detail-faq-list"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Quick Section Pills + Shrink/Expand Floating Cart Card -->
+    <div id="detailBottomArea" class="detail-bottom-area">
+      <!-- Optional Multi-Variant Thumbnail Strip (only shown when product has variants & Options tapped) -->
+      <div id="detailVariantStrip" class="detail-variant-strip" aria-hidden="true"></div>
+
+      <div id="detailJumpPills" class="detail-jump-pills" role="tablist" aria-label="Jump to section">
+        <button type="button" class="jump-pill is-active" data-target="secDetails" data-i18n="details">Details</button>
+        <button type="button" class="jump-pill" data-target="secReviews" data-i18n="reviews">Reviews</button>
+        <button type="button" class="jump-pill" data-target="secFaq" data-i18n="faq">FAQ</button>
+      </div>
+
+      <div id="detailCartCard" class="detail-cart-card">
+        <div class="dcc-top-row">
+          <img id="dccThumb" class="dcc-thumb" src="" alt="" />
+          <div class="dcc-info">
+            <div id="dccName" class="dcc-name">Herb-O-Care</div>
+            <div class="dcc-price-row">
+              <strong id="dccPrice">₹699</strong>
+              <s id="dccMrp">₹849</s>
+              <span id="dccSizeTag" class="dcc-size-tag">200 g</span>
+            </div>
+          </div>
+          <button type="button" id="dccCompactAddBtn" class="dcc-add-btn is-compact-only" data-i18n="addToCart">Add to Cart</button>
+        </div>
+
+        <div class="dcc-expanded-actions">
+          <button type="button" id="dccOptionsBtn" class="dcc-secondary-btn" hidden>
+            <span id="dccOptionsLabel" data-i18n="options">Options</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 15 12 9 18 15"></polyline>
+            </svg>
+          </button>
+
+          <div id="dccQtyStepper" class="dcc-qty-stepper" hidden>
+            <button type="button" id="dccQtyMinus" aria-label="Decrease quantity">−</button>
+            <span id="dccQtyVal">1</span>
+            <button type="button" id="dccQtyPlus" aria-label="Increase quantity">+</button>
+          </div>
+
+          <button type="button" id="dccAddBtn" class="dcc-add-btn" data-i18n="addToCart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. MINIMAL CART PLACEHOLDER SHEET (FULL CHECKOUT FLOW COMES NEXT) ==================== -->
+  <div id="cartScrim" class="sheet-scrim" aria-hidden="true"></div>
+  <aside id="cartDrawer" class="parchment-sheet" aria-hidden="true" aria-label="Shopping Bag">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h3 data-i18n="cartTitle">Your Bag</h3>
+      <button type="button" id="cartCloseBtn" class="header-circle-btn is-small" aria-label="Close bag">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="cart-placeholder-note" data-i18n="cartPlaceholderNote"></div>
+    <div id="cartItemsList" class="cart-items-list"></div>
+    <div id="cartFooter" class="cart-sheet-footer" hidden>
+      <div class="cart-subtotal-row">
+        <span data-i18n="subtotal">Subtotal</span>
+        <strong id="cartSubtotalVal">₹0</strong>
+      </div>
+      <div class="cart-footer-btns">
+        <button type="button" id="cartClearBtn" class="sheet-btn-secondary" data-i18n="clearBag">Clear Bag</button>
+        <button type="button" id="cartDoneBtn" class="sheet-btn-primary" data-i18n="close">Close</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== 9. SECONDARY INFO SHEET (OUR STORY / TRACK ORDER / FAQ) ==================== -->
+  <div id="infoScrim" class="sheet-scrim" aria-hidden="true"></div>
+  <aside id="infoModal" class="parchment-sheet" aria-hidden="true" aria-label="Information">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h3 id="infoModalTitle">Our Story</h3>
+      <button type="button" id="infoCloseBtn" class="header-circle-btn is-small" aria-label="Close">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div id="infoModalBody" class="info-modal-body"></div>
+  </aside>
+
+  <!-- Tactile Toast Feedback -->
+  <div id="dtToast" class="dt-toast" role="status" aria-live="polite"></div>
+
+</div>
+
+<script defer src="js/config.js"></script>
+<script defer src="js/data.js"></script>
+<script defer src="js/audio.js"></script>
+<script defer src="js/app.js"></script>
+</body>
+</html>
